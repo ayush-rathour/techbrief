@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechBrief</title>
+    <meta
+      name="description"
+      content="Headlines and short summaries from ten tech publishers, in one quiet place."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="canonical" href="https://techbrief.ayushrathour.site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TechBrief" />
+    <meta property="og:title" content="TechBrief: Today in tech, briefly" />
+    <meta
+      property="og:description"
+      content="Headlines and short summaries from ten tech publishers, in one quiet place."
+    />
+    <meta property="og:url" content="https://techbrief.ayushrathour.site/" />
+    <meta
+      property="og:image"
+      content="https://techbrief.ayushrathour.site/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="TechBrief. Today in tech, briefly."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#">TechBrief<span>.</span></a>
+        <nav class="menu" aria-label="Sections">
+          <button data-go="home">Home</button>
+          <button data-go="latest">Latest</button>
+          <button data-go="trend">Headlines</button>
+          <button data-go="topics">Topics</button>
+        </nav>
+        <label class="search"
+          ><svg
+            class="lucide"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="q"
+            type="search"
+            placeholder="Search stories"
+            aria-label="Search stories"
+        /></label>
+        <button id="reload" aria-label="Refresh news">
+          <svg
+            class="lucide"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"
+            />
+          </svg>
+        </button>
+        <button
+          id="avatar"
+          aria-haspopup="dialog"
+          aria-label="Your profile"
+        ></button>
+      </div>
+    </header>
+    <dialog id="profile" aria-labelledby="ptitle">
+      <form method="dialog">
+        <div class="sheet-head">
+          <span id="pface" aria-hidden="true"></span>
+          <div>
+            <h2 id="ptitle">Your briefing</h2>
+            <p>Kept only in this browser.</p>
+          </div>
+          <button type="button" id="pclose" aria-label="Close">
+            <svg
+              class="lucide"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <div class="tabs">
+            <button type="button" data-tab="saved">
+              Saved <span id="scount"></span>
+            </button>
+            <button type="button" data-tab="prefs">Preferences</button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <ul id="psaved"></ul>
+          <div id="pundo" role="status" hidden>
+            Story removed <button type="button">Undo</button>
+          </div>
+          <div id="pprefs">
+            <fieldset>
+              <legend>Topics</legend>
+              <p class="soft">Pick none to see every topic.</p>
+              <div id="ptopics" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Sources</legend>
+              <p class="soft">Pick none to see every source.</p>
+              <div id="psources" class="choices"></div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="preset">Reset preferences</button
+          ><button value="save" class="primary">Save preferences</button>
+        </div>
+      </form>
+    </dialog>
+    <main class="wrap">
+      <div id="home">
+        <div id="front">
+          <div class="intro">
+            <div class="mast">
+              <p id="today"></p>
+              <p id="status" role="status"></p>
+            </div>
+            <h1>Today in tech, briefly.</h1>
+            <p>
+              Headlines and short summaries from ten publishers, in one quiet
+              place.
+            </p>
+          </div>
+          <p id="picked" class="soft" hidden></p>
+          <section id="hero" aria-label="Top stories"></section>
+        </div>
+        <section id="latest">
+          <div class="head">
+            <h2>What’s happening now.</h2>
+            <p class="soft">Fresh reporting from across the tech world.</p>
+          </div>
+          <nav id="chips" aria-label="Sources"></nav>
+          <div id="tagbar"></div>
+          <div id="list"></div>
+          <button id="more">
+            Show more stories <i data-lucide="plus"></i>
+          </button>
+        </section>
+        <section id="trend">
+          <div class="head">
+            <h2>More headlines.</h2>
+            <p class="soft">Recent stories worth a quick scan.</p>
+          </div>
+          <ol id="wire"></ol>
+        </section>
+        <section id="topics">
+          <div class="head">
+            <h2>Find your next read.</h2>
+            <p class="soft">Pick a topic and start reading.</p>
+          </div>
+          <div id="tiles"></div>
+        </section>
+      </div>
+      <article id="reader" hidden>
+        <button id="close"><i data-lucide="arrow-left"></i>All stories</button>
+        <div id="story"></div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <nav aria-label="Footer">
+            <h4>Sections</h4>
+            <button data-go="home">Home</button>
+            <button data-go="latest">Latest</button>
+            <button data-go="trend">Headlines</button>
+            <button data-go="topics">Topics</button>
+          </nav>
+          <div>
+            <h4>Our sources</h4>
+            <ul id="sources"></ul>
+          </div>
+          <nav aria-label="Legal">
+            <h4>Legal</h4>
+            <a href="legal.html">Legal overview</a>
+            <a href="legal.html#who-owns-the-content">Content ownership</a>
+            <a href="legal.html#your-data">Your data</a>
+            <a href="legal.html#corrections-and-removal"
+              >Corrections and removal</a
+            >
+          </nav>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true">TechBrief<span>.</span></div>
+      <div class="wrap">
+        <div class="legal">
+          <p>
+            © 2026 TechBrief. Headlines and summaries belong to their
+            publishers.
+          </p>
+          <p>
+            Developed by
+            <a href="https://ayushrathour.site" target="_blank" rel="noopener"
+              >AR.dev</a
+            >
+          </p>
+          <button id="top" class="top">Back to top</button>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
