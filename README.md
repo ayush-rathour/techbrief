@@ -135,4 +135,4 @@ Headlines, summaries, pictures, names and logos belong to their publishers or ot
 
 ## Author
 
-Developed by [AR.dev](https://ayushrathour.site).
+Developed by [Ayush Rathour](https://ayushrathour.site).
